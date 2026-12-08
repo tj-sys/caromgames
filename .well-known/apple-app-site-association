@@ -1,0 +1,61 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "5B3DQLUVKM.com.tjmoore.carom.putt"
+        ],
+        "components": [
+          {
+            "/": "/putt/*",
+            "comment": "Carom Putt: a friend's score opens the course it was played on"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "5B3DQLUVKM.com.tjmoore.carom"
+        ],
+        "components": [
+          {
+            "/": "/balls/*",
+            "comment": "Carom Balls: a friend's score opens that mode"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "5B3DQLUVKM.com.tjmoore.carom.cue"
+        ],
+        "components": [
+          {
+            "/": "/cue/*",
+            "comment": "Carom Cue: a friend's score opens that mode"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "5B3DQLUVKM.com.tjmoore.carom.rally"
+        ],
+        "components": [
+          {
+            "/": "/rally/*",
+            "comment": "Carom Rally: a friend's score opens that mode"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "5B3DQLUVKM.com.tjmoore.carom.bumper"
+        ],
+        "components": [
+          {
+            "/": "/bumper/*",
+            "comment": "Carom Bumper: a friend's score opens that table"
+          }
+        ]
+      }
+    ]
+  }
+}
