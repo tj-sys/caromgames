@@ -46,11 +46,15 @@ footer a:hover{color:var(--ink)}
 .tn .wm{font-size:24px;color:#d9d9e0;margin-bottom:6px}
 .tn .wm .ed{font-size:max(9px,.375em);margin-top:.3em;color:#8d8d98}
 @media (max-width:760px){
-  .tiles{flex-wrap:wrap;max-width:400px;row-gap:clamp(14px,2.4vh,24px)}
-  .t{width:30%}
-  .tn{font-size:13px;gap:6px}
-  .tn img{width:clamp(52px,8.2vh,70px)}
-  .tn .wm{font-size:17px}
+  /* always five across (TJ 2026-12-08): each tile takes a fifth of the width, everything inside scales to fit */
+  .tiles{flex-wrap:nowrap;width:100%;padding:0 10px;gap:6px}
+  .t{flex:1 1 0;min-width:0;gap:6px}
+  .tn{gap:6px}
+  .tn img{width:min(64px,100%)}
+  .tn .wm{font-size:min(17px,3.1vw);margin-bottom:2px}
+  .tn .wm .ed{font-size:max(7.5px,.375em)}
+  .t .badge{padding:3px;margin:-3px;width:100%;display:flex;justify-content:center}
+  .t .badge img{width:100%;max-width:120px;height:auto}
 }
 
 /* ---------- games row ---------- */
@@ -66,6 +70,7 @@ footer a:hover{color:var(--ink)}
 /* card height = viewport minus top bar, row padding, caption, hint and footer, so the width is known up front */
 .g .shot img{height:calc(100vh - var(--chrome));height:calc(100dvh - var(--chrome));width:auto;aspect-ratio:1320/2868;border-radius:clamp(14px,2.2vh,26px);border:1px solid var(--line);display:block;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .2s}
 .g .shot:hover img{transform:translateY(-3px)}
+@media (hover:none){.g .shot img{box-shadow:none;transition:none}.g .shot:hover img{transform:none}}
 .g .meta{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:clamp(10px,1.8vh,18px);text-align:center}
 .g .name{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:.02em}
 .g .name img{width:30px;height:30px;border-radius:7px}

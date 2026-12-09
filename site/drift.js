@@ -11,7 +11,8 @@
   const cards = row.querySelectorAll('.g'), n = cards.length / 3;
   const period = () => cards[n].offsetLeft - cards[0].offsetLeft;
   let pos = 0, v = 0, last = 0, drag = null, moved = false, touching = false, native = 0;
-  const wrap = () => { const p = period(); if (p > 0) { while (pos >= p) pos -= p; while (pos < 0) pos += p; } };
+  // keep the row on the middle copy, so a hard fling either way has a full copy of room before the real edge
+  const wrap = () => { const p = period(); if (p > 0) { while (pos >= 2 * p) pos -= p; while (pos < p) pos += p; } };
   const put = () => { wrap(); row.scrollLeft = pos; };
 
   // mouse: grab and toss
@@ -39,10 +40,18 @@
   // touch and trackpad: the browser scrolls; follow it, then ease back into the drift
   row.addEventListener('touchstart', () => { touching = true; v = 0; }, { passive: true });
   row.addEventListener('touchend', () => { touching = false; }, { passive: true });
+  // while the browser is scrolling (finger or momentum) only follow it; never set scrollLeft mid-fling, which on
+  // iPhone stops the momentum and blanks the row for a moment. The jump back to the middle copy waits until it's
+  // idle, unless the fling is about to hit the real end of the row.
   row.addEventListener('scroll', () => {
-    if (Math.abs(row.scrollLeft - Math.round(pos)) > 2) { pos = row.scrollLeft; v = 0; native = performance.now(); const p = pos; wrap(); if (pos !== p) row.scrollLeft = pos; }
+    if (Math.abs(row.scrollLeft - Math.round(pos)) > 2) {
+      pos = row.scrollLeft; v = 0; native = performance.now();
+      const p = period(), max = row.scrollWidth - row.clientWidth;
+      if (p > 0 && (pos < p * .25 || pos > max - p * .25)) { wrap(); row.scrollLeft = pos; }
+    }
   }, { passive: true });
 
+  pos = period(); row.scrollLeft = pos;   // start on the middle copy (looks identical to the first)
   const tick = t => {
     const dt = last ? Math.min(t - last, 100) / 1000 : 0; last = t;
     if (!drag && !touching && t - native > 150 && !document.hidden) {
