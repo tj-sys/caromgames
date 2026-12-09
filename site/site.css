@@ -1,0 +1,132 @@
+/* caromgames.com. One rule above all: no page scrolls vertically. Every page is one viewport tall;
+   the only scrolling is the horizontal row of games on /games. */
+:root{--bg:#131317;--card:#1c1c21;--ink:#f2f2f4;--muted:#9a9aa6;--line:#2a2a31;--accent:#ffd23f;
+  --F:system-ui,-apple-system,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--F);-webkit-font-smoothing:antialiased}
+body{display:flex;flex-direction:column;height:100vh;height:100dvh;background:radial-gradient(120% 80% at 50% 0%,#1d1e24 0%,var(--bg) 60%)}
+a{color:inherit;text-decoration:none}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+
+/* CAROM wordmark: system font at weight 200, spaced out, the A without its bar (abar.js). */
+.wm{font-weight:200;letter-spacing:.32em;text-indent:.32em;line-height:1;text-align:center;margin:0;color:#e6e6ec;white-space:nowrap}
+.wm .ed{display:block;font-size:max(8px,.2em);font-weight:300;letter-spacing:.55em;text-indent:.55em;color:var(--muted);margin-top:.5em;line-height:1}
+
+/* top bar on inner pages: small wordmark, links home */
+.top{flex:none;display:flex;justify-content:center;padding:clamp(14px,3vh,28px) 16px 0}
+.top .wm{font-size:clamp(20px,3.2vh,28px)}
+
+/* footer, every page */
+footer{flex:none;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:12px;color:#6e6e7a;letter-spacing:.04em}
+footer a:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 34px;border-radius:24px;border:1px solid #3a3a44;color:var(--ink);font-size:15px;font-weight:500;letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;transition:background .15s,border-color .15s}
+.btn:hover{background:#22232a;border-color:#55555f}
+.btn.y{background:var(--accent);border-color:var(--accent);color:#141417}
+.btn.y:hover{background:#ffdc66}
+.store{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;background:#000;border:1px solid #4a4a52;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.store svg{width:16px;height:16px;fill:#fff}
+.store:hover{border-color:#8a8a94}
+.badge{display:inline-block;padding:10px;margin:-10px;line-height:0}  /* the padding is Apple's clear space (1/4 of 40px) */
+.badge img{height:40px;width:auto;display:block}
+.badge:hover img{opacity:.85}
+.soon{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:12px;border:1px dashed #3a3a44;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+
+/* ---------- home ---------- */
+.home{align-items:center;justify-content:center;gap:clamp(24px,5.5vh,56px)}
+.home .wm{font-size:clamp(40px,min(12vw,15vh),150px)}
+/* home: the five games under the wordmark, each its icon, name, genre and App Store badge (TJ, 2026-12-08) */
+.tiles{display:flex;gap:clamp(18px,3vw,44px);justify-content:center}
+.t{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tn{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:.02em;transition:transform .18s}
+.tn:hover{transform:translateY(-3px)}
+.tn img{width:clamp(64px,10.5vh,96px);height:auto;border-radius:22%;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+/* each game's name is its in-game wordmark (HUD #brand proportions: edition .375em, .167em below, #8d8d98) */
+.tn .wm{font-size:24px;color:#d9d9e0;margin-bottom:6px}
+.tn .wm .ed{font-size:max(9px,.375em);margin-top:.3em;color:#8d8d98}
+@media (max-width:760px){
+  .tiles{flex-wrap:wrap;max-width:400px;row-gap:clamp(14px,2.4vh,24px)}
+  .t{width:30%}
+  .tn{font-size:13px;gap:6px}
+  .tn img{width:clamp(52px,8.2vh,70px)}
+  .tn .wm{font-size:17px}
+}
+
+/* ---------- games row ---------- */
+.list{--chrome:clamp(250px,34vh,300px)}
+.row{flex:1;min-height:0;display:flex;gap:clamp(14px,2.4vw,28px);overflow-x:auto;overflow-y:hidden;
+  padding:clamp(14px,3vh,32px) max(20px,calc(50vw - 640px));scrollbar-width:thin;scrollbar-color:#3a3a44 transparent;overscroll-behavior-x:contain}
+.row{scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.row.grab{cursor:grabbing}
+.row img{-webkit-user-drag:none}.row::-webkit-scrollbar{display:none}
+.row::-webkit-scrollbar{height:6px}.row::-webkit-scrollbar-thumb{background:#3a3a44;border-radius:3px}
+.g{flex:none;display:flex;flex-direction:column;align-items:center;min-height:0;width:auto}
+.g .shot{flex:none;display:block}
+/* card height = viewport minus top bar, row padding, caption, hint and footer, so the width is known up front */
+.g .shot img{height:calc(100vh - var(--chrome));height:calc(100dvh - var(--chrome));width:auto;aspect-ratio:1320/2868;border-radius:clamp(14px,2.2vh,26px);border:1px solid var(--line);display:block;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .2s}
+.g .shot:hover img{transform:translateY(-3px)}
+.g .meta{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:clamp(10px,1.8vh,18px);text-align:center}
+.g .name{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;letter-spacing:.02em}
+.g .name img{width:30px;height:30px;border-radius:7px}
+.g .line{font-size:13px;color:var(--muted);margin-bottom:4px}
+.hint{flex:none;text-align:center;font-size:11px;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:#5d5d68;padding-bottom:4px}
+
+/* ---------- one game ---------- */
+.game{flex-direction:row;align-items:center;justify-content:center;gap:clamp(28px,6vw,90px);padding:clamp(12px,3vh,36px) 24px}
+.game .shot{height:100%;min-height:0;display:flex;align-items:center}
+.game .shot img{height:100%;max-height:820px;width:auto;aspect-ratio:1320/2868;border-radius:clamp(16px,2.6vh,30px);border:1px solid var(--line);box-shadow:0 24px 70px rgba(0,0,0,.5)}
+.game .txt{max-width:420px;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(12px,2.4vh,22px)}
+.game .txt .ic{width:clamp(56px,9vh,84px);height:clamp(56px,9vh,84px);border-radius:22%}
+/* same as the in-game HUD wordmark (#brand in every game: 24px CAROM in #d9d9e0, 9px edition 4px below in --muted, both centered), scaled up */
+.game .txt .wm{font-size:clamp(30px,5.4vh,48px);color:#d9d9e0}
+.game .txt .wm .ed{font-size:.375em;margin-top:.167em;color:#8d8d98}
+.game .txt p{margin:0;font-size:clamp(15px,2.1vh,18px);line-height:1.55;color:#d6d6dc}
+.game .txt .back{font-size:13px;color:var(--muted);letter-spacing:.06em}
+.game .txt .back:hover{color:var(--ink)}
+@media (max-aspect-ratio:4/5){
+  .game{flex-direction:column;gap:clamp(10px,2vh,18px);padding:8px 20px 4px}
+  .game .shot{flex:1;height:auto}
+  .game .shot img{height:100%;max-height:none}
+  .game .txt{align-items:center;text-align:center;gap:8px;flex:none}
+  .game .txt .ic{display:none}
+  .game .txt .wm{display:none}
+  .game .txt p{font-size:14px;line-height:1.45}
+}
+
+/* ---------- support / privacy ---------- */
+.doc{align-items:center;justify-content:center;padding:clamp(10px,2.4vh,28px) 20px 0;min-height:0}
+.doc .in{width:100%;max-width:880px;min-height:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,16px)}
+.doc h1{margin:0;font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:center}
+.doc .lead{margin:0;text-align:center;font-size:clamp(14px,2vh,17px);color:#d6d6dc;line-height:1.5}
+.doc .lead a,.doc .grid a{color:var(--accent)}
+.doc .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.4vh,14px)}
+.doc .grid section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(10px,1.8vh,18px) 18px}
+.doc h3{margin:0 0 4px;font-size:clamp(13px,1.8vh,15px);font-weight:600}
+.doc .grid p{margin:0;font-size:clamp(12.5px,1.7vh,14.5px);line-height:1.5;color:#c8c8d0}
+.doc .note{margin:0;text-align:center;font-size:12px;color:#6e6e7a}
+.doc .games{text-align:center;font-size:12px;color:#6e6e7a;margin:0}
+@media (max-width:700px){
+  .doc .grid{grid-template-columns:1fr}
+  /* the one exception (legal text on a phone): the page stays put, only the card list scrolls if it must */
+  .doc .in{flex:1}
+  .doc .grid{flex:1;min-height:0;overflow-y:auto;align-content:start;padding-bottom:6px}
+}
+
+/* the full privacy policy: 3 columns on a laptop so it fits one screen; the cards scroll inside the page only if they must */
+.pol .in{max-width:1180px;flex:1;justify-content:center}
+.pol .grid{grid-template-columns:repeat(3,1fr);min-height:0;overflow-y:auto;align-content:start}
+.pol .grid section{padding:clamp(8px,1.5vh,14px) 16px}
+.pol .grid p{font-size:clamp(12px,1.55vh,13.5px);line-height:1.45}
+@media (max-width:1000px){.pol .grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.pol .grid{grid-template-columns:1fr}}
+
+/* 404 */
+.nf .wm{font-size:clamp(36px,min(9vw,11vh),110px)}
+.fx{position:absolute;width:0;height:0}
+.melt{position:relative;display:flex;justify-content:center}
+.melt h1{position:relative;filter:url(#melt);transform-origin:50% 100%;will-change:transform}
+.ball{position:absolute;left:0;top:0;border-radius:50%;background:#f2f2f4;pointer-events:none}
+.goo{position:fixed;inset:0;pointer-events:none;filter:url(#goo);z-index:5}
+.puddle,.drop{position:absolute;background:#e6e6ec;border-radius:50%}
+.puddle{border-radius:999px}
