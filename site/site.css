@@ -22,7 +22,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 .soc a:hover,.soc a:focus-visible{color:#e6e6ec;background:#22232a}
 .soc svg{width:20px;height:20px;display:block}
 .soc.corner{position:absolute;right:clamp(10px,2.5vw,32px);top:clamp(10px,2.4vh,24px)}
-.home .soc{margin-top:calc(clamp(24px,5.5vh,56px)*-.5)}
+.home .soc{margin-top:calc(clamp(24px,5.5vh,56px)*-.4);gap:26px}
+.home .soc a{width:62px;height:62px;border-radius:31px}
+.home .soc svg{width:34px;height:34px}
+@media (max-width:520px){.home .soc{gap:16px}.home .soc a{width:54px;height:54px}.home .soc svg{width:30px;height:30px}}
 @media (max-width:520px){.soc.corner{gap:0;right:4px;top:22px}.soc.corner a{width:34px;height:34px}.soc.corner svg{width:17px;height:17px}}
 
 /* footer, every page */
