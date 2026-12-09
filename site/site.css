@@ -53,17 +53,17 @@ footer a:hover{color:var(--ink)}
 .t{display:flex;flex-direction:column;align-items:center;gap:8px}
 .tn{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:.02em;transition:transform .18s}
 .tn:hover{transform:translateY(-3px)}
-.tn img{width:clamp(64px,10.5vh,96px);height:auto;border-radius:22%;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.tn img{width:clamp(72px,12vh,110px);height:auto;border-radius:22%;box-shadow:0 8px 22px rgba(0,0,0,.45)}
 /* each game's name is its in-game wordmark (HUD #brand proportions: edition .375em, .167em below, #8d8d98) */
-.tn .wm{font-size:24px;color:#d9d9e0;margin-bottom:6px}
+.tn .wm{font-size:27.5px;color:#d9d9e0;margin-bottom:6px}
 .tn .wm .ed{font-size:max(9px,.375em);margin-top:.3em;color:#8d8d98}
 @media (max-width:760px){
   /* always five across (TJ 2026-12-08): each tile takes a fifth of the width, everything inside scales to fit */
   .tiles{flex-wrap:nowrap;width:100%;padding:0 10px;gap:6px}
   .t{flex:1 1 0;min-width:0;gap:6px}
   .tn{gap:6px}
-  .tn img{width:min(64px,100%)}
-  .tn .wm{font-size:min(17px,3.1vw);margin-bottom:2px}
+  .tn img{width:min(66px,100%)}
+  .tn .wm{font-size:min(19px,3.48vw);margin-bottom:2px}
   .tn .wm .ed{font-size:max(7.5px,.375em)}
   .t .badge{padding:3px;margin:-3px;width:100%;display:flex;justify-content:center}
   .t .badge img{width:100%;max-width:120px;height:auto}
