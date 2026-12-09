@@ -10,6 +10,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 
 /* CAROM wordmark: system font at weight 200, spaced out, the A without its bar (abar.js). */
 .wm{font-weight:200;letter-spacing:.32em;text-indent:.32em;line-height:1;text-align:center;margin:0;color:#e6e6ec;white-space:nowrap}
+.wm .tm{display:inline-block;width:0;font-size:.2em;font-weight:300;letter-spacing:0;text-indent:0;vertical-align:top;position:relative;left:-1.45em;top:.65em;color:var(--muted)}
 .wm .ed{display:block;font-size:max(8px,.2em);font-weight:300;letter-spacing:.55em;text-indent:.55em;color:var(--muted);margin-top:.5em;line-height:1}
 
 /* top bar on inner pages: small wordmark, links home */
